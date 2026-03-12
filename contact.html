@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>HomeEase - Contact Us</title>
+    <link rel="stylesheet" href="contact.css">
+</head>
+<body>
+
+    
+    <header>
+        <nav class="navbar">
+            <h2 class="logo">HomeEase</h2>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="categories.html">Categories</a></li>
+                <li><a href="products.html">Products</a></li>
+                <li><a href="contact.html" class="active">Contact</a></li>
+                <li>
+                    <a href="cart.html"> Cart (<span id="cart-count">0</span>)</a>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="contact-section">
+        <div class="contact-container">
+
+            <div class="contact-info">
+                <h2>Get in Touch</h2>
+                <p>Have questions about our products? We’d love to hear from you.</p>
+
+                <div class="info-box">
+                    <h4> Address</h4>
+                    <p>123 Main Street, Chennai, India</p>
+                </div>
+
+                <div class="info-box">
+                    <h4> Phone</h4>
+                    <p>+91 9502601507</p>
+                </div>
+
+                <div class="info-box">
+                    <h4> Email</h4>
+                    <p>support@Elite Decor.com</p>
+                </div>
+            </div>
+
+            <div class="contact-form">
+                <h2>Send Message</h2>
+                <form>
+                    <input type="text" placeholder="Your Name" required>
+                    <input type="email" placeholder="Your Email" required>
+                    <textarea rows="5" placeholder="Your Message" required></textarea>
+                    <button type="submit">Send Message</button>
+                </form>
+            </div>
+
+        </div>
+    </section>
+
+    
+    <footer>
+        <p>© 2026 HomeEase. All rights reserved.</p>
+    </footer>
+
+    <script>
+        let cart = JSON.parse(localStorage.getItem("cart")) || [];
+        document.getElementById("cart-count").innerText = cart.length;
+    </script>
+
+</body>
+</html>

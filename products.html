@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>HomeEase - Products</title>
+    <link rel="stylesheet" href="products.css">
+</head>
+<body>
+
+    <!-- Navigation -->
+    <header>
+        <nav class="navbar">
+            <h2 class="logo">ELITE DECOR</h2>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="categories.html">Categories</a></li>
+                <li><a href="products.html" class="active">Products</a></li>
+                <li><a href="contact.html">contact</a></li>
+                <li>
+                    <a href="cart.html">🛒 Cart (<span id="cart-count">0</span>)</a>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Products Section -->
+    <section class="products" style="margin-top:100px;">
+        <h2>All Products</h2>
+
+        <div class="product-container" id="product-container">
+
+            <div class="product-card">
+                <img src="cookware.jpg.jpg" alt="Cookware">
+                <h3>Non-Stick Cookware Set</h3>
+                <p>₹1,999</p>
+                <button onclick="addToCart('Non-Stick Cookware Set', 1999)">
+                    Add to Cart
+                </button>
+            </div>
+
+            <div class="product-card">
+                <img src="floor.jpg.webp" alt="Mop">
+                <h3>Floor Cleaning Mop</h3>
+                <p>₹499</p>
+                <button onclick="addToCart('Floor Cleaning Mop', 499)">
+                    Add to Cart
+                </button>
+            </div>
+
+            <div class="product-card">
+                <img src="wooden.jpg.webp" alt="Table">
+                <h3>Wooden Study Table</h3>
+                <p>₹4,999</p>
+                <button onclick="addToCart('Wooden Study Table', 4999)">
+                    Add to Cart
+                </button>
+            </div>
+
+            <div class="product-card">
+                <img src="sofa.jpg.jpg" alt="Sofa">
+                <h3>Comfort Sofa</h3>
+                <p>₹8,999</p>
+                <button onclick="addToCart('Comfort Sofa', 8999)">
+                    Add to Cart
+                </button>
+            </div>
+
+            <div class="product-card">
+                <img src="luxurybath.jpg.jpg" alt="Bath Set">
+                <h3>Luxury Bath Set</h3>
+                <p>₹1,299</p>
+                <button onclick="addToCart('Luxury Bath Set', 1299)">
+                    Add to Cart
+                </button>
+            </div>
+
+            <div class="product-card">
+                <img src="lamp.jpg.jpg" alt="Lamp">
+                <h3>Decorative Table Lamp</h3>
+                <p>₹799</p>
+                <button onclick="addToCart('Decorative Table Lamp', 799)">
+                    Add to Cart
+                </button>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 HomeEase. All rights reserved.</p>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+        function updateCartCount() {
+            document.getElementById("cart-count").innerText= cart.length;
+        }
+          updateCartCount();
+
+          function addToCart(name,price) {
+            cart.push({ name,price});
+            localStorage.setItem("cart",JSON.stringify(cart));
+            updateCartCount();
+            alert(name+"added to cart! ");
+        }
+         
+        /* ================= SEPARATE PRODUCTS ================= */
+
+const kitchenProducts = [
+    { name: "Cookware Set", price: 1999, image: "Cookware Set.jpg"},
+    { name: "Knife Set", price: 899, image: "Knife Set.jpg" },
+    { name: "Mixer Grinder", price: 3499,image: "Mixer Grinder.jpg"},
+    { name: "Microwave Oven", price: 7999, image: "Microwave Oven.jpg" },
+    { name: "Pressure Cooker", price: 1499,image: "Pressure Cooker.jpg" },
+    { name: "Gas Stove", price: 2999,image:"Gas Stove.jpg.webp"},
+    { name: "Dinner Set (24 pcs)", price: 2499,image:"Dinner Set (24 pcs).jpg"},
+    { name: "Electric Kettle", price: 1199,image: "Electric Kettle.webp" },
+    { name: "Toaster", price: 1499,image:"Toaster.jpg"},
+    { name: "Water Purifier", price: 8999,image:"Water Purifier.jpg"}
+];
+
+const cleaningProducts = [
+    { name: "Floor Mop", price: 499,image:"Floor Mop.avif"},
+    { name: "Cleaning Spray", price: 299,image:"Cleaning Spray.jpg" },
+    { name: "Vacuum Cleaner", price: 5999,image:"Vacuum Cleaner.webp" },
+    { name: "Trashbin", price: 799,image:"Dustbin Set.jpg"},
+    { name: "Broom Stick", price: 199,image:"Broom Stick.jpg.jpg"},
+    { name: "Window Cleaner", price: 349,image:"Window Cleaner.jpg" },
+    { name: " Brush Set", price: 259,image:"Toilet Brush Set.webp"},
+    { name: "Microfiber Cloth Pack", price: 399,image:"Microfiber Cloth Pack.webp" },
+    { name: " Liquid detergent", price: 699,image:"Liquid Detergent (5L).webp" },
+];
+
+const furnitureProducts = [
+    { name: "Sofa Set", price: 14999,image:"Sofa Set.jpg" },
+    { name: "Study Table", price: 4999,image:"Study Table.jpg" },
+    { name: "Wardrobe", price: 8999,image:"Wardrobe.avif" },
+    { name: "Office Chair", price: 2999,image:"Office Chair.jpg" },
+    { name: "TV Unit", price: 5999,image:"TV Unit.jpg" },
+    { name: "Dining Table Set", price: 12999,image:"Dining Table Set.jpg"},
+    { name: "Bookshelf", price: 3499, image:"Bookshelf.webp" },
+    { name: "Bed Frame (Queen)", price: 15999,image:"Bed Frame (Queen).webp"},
+    { name: "Coffee Table", price: 2499,image:"Coffee Table.jpg" },
+    { name: "Recliner Chair", price: 11999,image:"Recliner Chair.avif" }
+];3
+
+
+/* ================= CATEGORY LOGIC ================= */
+
+const params = new URLSearchParams(window.location.search);
+const selectedCategory = params.get("category");
+
+let selectedProducts = [];
+
+if (selectedCategory === "kitchen") {
+    selectedProducts = kitchenProducts;
+}
+else if (selectedCategory === "cleaning") {
+    selectedProducts = cleaningProducts;
+}
+else if (selectedCategory === "furniture") {
+    selectedProducts = furnitureProducts;
+}
+
+const container = document.getElementById("product-container");
+if (container && selectedProducts.length > 0) {
+
+    container.innerHTML = ""; 
+
+    selectedProducts.forEach(product => {
+
+        container.innerHTML += `
+            <div class="product-card">
+                <img src="${product.image}" alt="${product.name}">
+                <h3>${product.name}</h3>
+                <p>₹${product.price}</p>
+                <button onclick="addToCart('${product.name}', ${product.price})">
+                    Add to Cart
+                </button>
+            </div>
+        `;
+
+    });
+
+}
+
+
+</script>
+</body>
+</html>

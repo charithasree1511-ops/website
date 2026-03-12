@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>HomeEase - Cart</title>
+    <link rel="stylesheet" href="cart.css">
+</head>
+<body>
+
+    <!-- Navbar -->
+    <header>
+        <nav class="navbar">
+            <h2 class="logo">ELITE DECOR</h2>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="categories.html">Categories</a></li>
+                <li><a href="products.html">Products</a></li>
+                <li><a href="contact.html">contact</a></li>
+                <li>
+                    <a href="cart.html" class="active">
+                        🛒 Cart (<span id="cart-count">0</span>)
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Cart Section -->
+    <section class="cart-section">
+        <h2>Your Shopping Cart</h2>
+
+        <div id="cart-items"></div>
+
+        <div class="cart-summary">
+            <h3>Total: ₹<span id="total-price">0</span></h3>
+            <button onclick="checkout()">Proceed to Checkout</button>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 HomeEase. All rights reserved.</p>
+    </footer>
+
+<script>
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+function updateCartCount() {
+    document.getElementById("cart-count").innerText = cart.length;
+}
+
+function displayCart() {
+    let cartContainer = document.getElementById("cart-items");
+    let total = 0;
+    cartContainer.innerHTML = "";
+
+    if (cart.length === 0) {
+        cartContainer.innerHTML = "<p>Your cart is empty.</p>";
+        document.getElementById("total-price").innerText = 0;
+        return;
+    }
+
+    cart.forEach((item, index) => {
+        total += item.price;
+
+        cartContainer.innerHTML += `
+            <div class="cart-item">
+                <div>
+                    <h4>${item.name}</h4>
+                    <p>₹${item.price}</p>
+                </div>
+                <button onclick="removeItem(${index})">Remove</button>
+            </div>
+        `;
+    });
+
+    document.getElementById("total-price").innerText = total;
+}
+
+function removeItem(index) {
+    cart.splice(index, 1);
+    localStorage.setItem("cart", JSON.stringify(cart));
+    displayCart();
+    updateCartCount();
+}
+
+function checkout() {
+    alert("Thank you for your purchase!");
+    localStorage.removeItem("cart");
+    cart = [];
+    displayCart();
+    updateCartCount();
+}
+
+displayCart();
+updateCartCount();
+</script>
+
+</body>
+</html>
